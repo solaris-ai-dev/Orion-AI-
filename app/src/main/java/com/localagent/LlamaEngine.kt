@@ -12,7 +12,7 @@ class LlamaEngine : LlmEngine {
     private external fun nativeGenerate(prompt: String, maxTokens: Int, cb: TokenCallback)
     private external fun nativeStop()
 
-    fun load(path: String, nCtx: Int = 2048): Boolean {
+    fun load(path: String, nCtx: Int = 4096): Boolean {
         val threads = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
         ready = nativeLoad(path, nCtx, threads)
         return ready
