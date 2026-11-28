@@ -26,9 +26,11 @@ jobs:
         with: { gradle-version: 8.10.2 }
       - name: Build
         shell: bash
-        run: gradle :app:assembleDebug --console=plain 2>&1 | tee build.log
+        run: |
+          gradle :app:assembleDebug --console=plain 2>&1 | tee build.log
       - name: Erreurs Kotlin
         if: failure()
-        run: grep -E "^e: " build.log | head -30 || true
+        run: |
+          grep -E "^e:" build.log | head -30 || true
       - uses: actions/upload-artifact@v4
         with: { name: LocalAgent-debug, path: app/build/outputs/apk/debug/app-debug.apk }
